@@ -1,8 +1,10 @@
 import axios from 'axios'
 import { useAuthStore } from '@store/authStore'
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '/api/v1'
+
 const api = axios.create({
-  baseURL: '/api/v1',
+  baseURL: API_BASE,
   headers: { 'Content-Type': 'application/json' },
   timeout: 30000,
 })
@@ -73,7 +75,7 @@ export function createChatStream(botId, message, sessionId, onToken, onDone, onE
   const params = new URLSearchParams({ message })
   if (sessionId) params.set('session_id', sessionId)
 
-  const url = `/api/v1/bots/${botId}/chat/stream?${params}`
+  const url = `${API_BASE}/bots/${botId}/chat/stream?${params}`
   const evtSource = new EventSource(url, { withCredentials: false })
 
   // Manually attach auth header via fetch+ReadableStream instead
